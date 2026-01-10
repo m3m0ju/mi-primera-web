@@ -1,0 +1,371 @@
+/* =========================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================= */
+:root {
+    --Negro: #000;
+    --Blanco: #fff;
+    
+    /* Paleta de Azules */
+    --Azul_Variante_5: #1974af;
+    --Azul_Variante_7: #0c3956;
+    
+    /* Paleta de Amarillos */
+    --Amarillo_Variante_4: #ff0;
+    --Amarillo_Variante_5: #cc0;
+
+    /* Gradientes */
+    --Fondo_1: linear-gradient(50deg, #1974af, #000);
+    --Fondo_2: linear-gradient(150deg, #1974af, #000);
+    
+    /* Sombras */
+    --Sombra_Suave: 0 4px 6px rgba(0,0,0,0.1);
+    --Sombra_Fuerte: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%; /* Facilita el uso de REM (1rem = 10px) */
+}
+
+body {
+    font-size: 1.6rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: var(--Negro);
+}
+
+/* =========================================
+   2. CABECERA (HEADER)
+   ========================================= */
+    header{
+        border: 1px  #000;
+        border-radius: 1rem 1rem 0 1rem;
+        text-transform: uppercase;
+        color: var(--Blanco);
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 5rem 2rem;
+        margin: 1rem;
+        background: var(--Fondo_1);
+    }
+    @media (width < 520px) {
+        header{
+            flex-direction: column;
+            text-align: center;
+        }
+       
+    }
+
+    header h1{
+        font-size: 3.5rem;
+        text-shadow: 0 0 1rem var(--Amarillo_Variante_4);
+    }
+
+    .cont-header-subtitulo{
+        font-size: 1.8rem;
+        text-shadow: 0 0 1rem var(--Amarillo_Variante_4);
+    }
+
+
+/* =========================================
+   3. NAVEGACIÓN (RESPONSIVE)
+   ========================================= */
+
+   nav{
+    border: 1px  #000;
+    border-radius: 1rem 0 1rem 0;
+    margin: 1rem;
+    display: flex;
+    flex-direction: row;
+    justify-content:center;
+    justify-content: space-evenly;
+    align-items: center;
+    background: var(--Fondo_2);
+   }
+
+   @media (width <= 500px) {
+        nav{
+            flex-direction: column;
+            justify-content: center;
+        }
+      
+   }
+
+   .nav-principal a{
+        text-decoration: none;
+        color: var(--Blanco);
+        padding: 1.5rem;
+        font-size: 1.8rem;
+        transition: color 0.3s;
+   }
+
+   .nav-principal a:hover{
+    color: var(--Amarillo_Variante_4);
+    text-decoration: #fff overline;
+   }
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+
+   .hero{
+    border: 1px  #000;
+    border-radius: 0 1rem 1rem 1rem;
+    margin: 1rem;
+    min-height: 40rem;
+    background:linear-gradient(0deg, rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url(/imagenes/hero.jpg) ;
+    background-position: center;
+    background-repeat: none;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   }
+
+   .hero-content{
+    text-align: center;
+    color: var(--Blanco);
+   }
+
+   .hero-titulo{
+    font-size: 3rem;
+    margin-bottom: 2rem;
+   }
+
+   .ubicacion{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+   }
+
+   .ubicacion .icono-map{
+    font-size: 4rem;
+    color: var(--Amarillo_Variante_4);
+   }
+
+   .btn-contacto{
+    display: inline-block;
+    background: var(--Amarillo_Variante_4);
+    color: var(--Blanco);
+    padding: 1.2rem 4rem;
+    text-decoration: none;
+    border-radius: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-shadow: 0 0 3px #000;
+    transition: transform 0.3s;
+   }
+   
+   .btn-contacto:active{
+    transform: scale(.9);
+   }
+
+/* =========================================
+   5. SERVICIOS (GRID DINÁMICO)
+   ========================================= */
+
+   .cont-servicios{
+    border: 4px  #ff0404;
+    border-radius: 0.8rem;
+    max-width: 120rem;
+    font-size: 3rem;
+    margin: 4rem auto;
+    padding: 2.5rem 2rem;
+
+   }
+
+   .titulo-servicios{
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    text-transform: uppercase;
+   }
+
+   .card-section{
+    border: 1px  #ff0000;
+    padding: 1.2rem 2rem;
+}
+
+@media (width >= 768px) {
+   .card-section{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+   }
+
+   .cont-servicios{
+    background: var(--Fondo_2);
+    box-shadow: 0 0 30px 3px #000;
+   }
+
+   .titulo-servicios{
+    color: var(--Blanco);
+   }
+}
+
+@media (width < 768px) {
+    .card-section{
+        background: var(--Fondo_2);
+        box-shadow: 0 0 30px 3px #000;
+        border-radius: 0.8rem;
+    }
+}
+
+
+.con-servicios{
+    text-align: center;
+    border: 1px  #fff;
+    border-radius: 0.8rem;
+    color: var(--Blanco);
+    font-size: 1.8rem;
+    margin: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.7);
+}
+
+.iconos{
+    border: 1px  #000;
+    margin: 2rem 0;
+    display: flex;
+    justify-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.iconos span{
+    border: 1px  #000;
+    font-size: 5rem;
+    color: var(--Amarillo_Variante_4);
+    text-shadow: 0 0 5px #000;
+    border-radius: 60%;
+    background: var(--Blanco);
+    padding: 0.8rem;
+
+}
+
+
+/* =========================================
+   7. Formulario
+   ========================================= */
+
+.contacto-form{
+    border: 10px  #ff0000;
+    border-radius: 0.8rem;
+    padding: 5rem 2rem;
+    margin: 4rem 2rem;
+}
+
+.contacto-form h2{
+    text-align: center;
+    color: var(--Negro);
+    font-size: 3rem;
+    margin-bottom: 2rem;
+
+}
+
+.cont-form{
+    border: 1px  #000;
+    border-radius: 0.8rem;
+    max-width: 60rem;
+    padding: 1.8rem;
+    margin: 0 auto;
+    box-shadow: 0 0 50px 3px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    background:var(--Fondo_2);
+}
+
+@media (width >= 768px ) {
+
+    .contacto-form{
+        background: transparent;
+    }
+
+    .contacto-form h2{
+        color: var(--Blanco);
+    }
+    .cont-form{
+        grid-template-columns: repeat(2, 1fr);
+        background: rgba(255, 255, 0, 0.47);
+        border-radius: 0.8rem;
+        box-shadow: none;
+    }
+
+    .cont-form p, .cont-form textarea, .cont-form .email, .cont-form .btn-enviar{
+        grid-column: 1/3;
+    }
+
+    
+   
+}
+
+.cont-form p{
+    text-align: center;
+    color: var(--Blanco);
+    font-weight: bold;
+}
+
+
+input, textarea{
+    width: 100%;
+    padding: 2rem;
+    border: none;
+    outline: none;
+    border-radius: 0.5rem;
+    
+}
+
+textarea{
+    height: 12rem;
+    resize: none;
+}
+
+.cont-form .nombre{
+    text-transform: capitalize;
+}
+
+.btn-enviar{
+    background:var(--Negro);
+    color: var(--Blanco);
+    border: none;
+    padding: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition: backgroud 0.5s, transform 0.1s;
+}
+
+.btn-enviar:hover{
+    background-color: #333;
+}
+
+.btn-enviar:active{
+    transform: scale(.9);
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+
+   .footer{
+    text-align: center;
+    padding: 3rem;
+    background: #eee;
+    margin-top: 4rem;
+   }
